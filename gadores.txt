@@ -1,0 +1,69 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electric Bill Calculator</title>
+    <style>
+        table, td {
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+
+        <div class="container">
+            <h2>Electric Bill Calculator</h2>
+
+            <form onsubmit="event.preventDefault();">
+                    <label for="month">Month</label>
+                    <input type="text" id="month"<br>
+
+                    <label for="consumption">Power Consumption:</label>
+                    <input type="number" id="consumption"> <br>
+
+                    <label for="cost">Cost Per kwh</label>
+                    <input type="number" id="cost"> <br>
+       </form>
+
+           
+
+            <table id="tableRow">
+                    <tr>
+                        <td>Month</td>
+                        <td>Power Consumption</td>
+                        <td>Cost Per Kwh</td>
+                        <td>Result</td>
+                    </tr>
+            </table>
+        
+        <button type="button" onclick="myFunction()" id="btn_calculate">Calculate</button>
+        <script>
+        function myFunction() {
+            let month = document.getElementById("month").value;
+            let power = parseFloat(document.getElementById("consumption").value);
+            let cost = parseFloat(document.getElementById("cost").value);
+          
+            
+            let total = power * cost;
+
+            
+            let result_table = document.getElementById("tableRow");
+
+   
+            let result_row= result_table.insertRow();
+
+           
+            var cellmonth = result_row.insertCell(0);
+            var cellpower= result_row.insertCell(1);
+            var cellcost= result_row.insertCell(2);
+            var cellresult= result_row.insertCell(3);
+
+            
+            cellmonth.innerHTML =month;
+            cellpower.innerHTML = power;
+            cellcost.innerHTML = cost;
+            cellresult.innerHTML =total.toFixed(2);
+        }
+    </script>
+</body>
+</html>
